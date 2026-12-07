@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!--
+  ClipFlow is not sandboxed and runs with the Hardened Runtime.
+  It needs NO entitlements:
+  - Posting synthetic Cmd+V (CGEvent) is gated by the Accessibility (TCC) permission, not an entitlement.
+  - The opt-in text-expansion event tap is gated by Input Monitoring (TCC), not an entitlement.
+  - Global hotkeys (Carbon RegisterEventHotKey) need no permission at all.
+  - There is deliberately no com.apple.security.network.client: the app has no network code.
+  The empty dictionary keeps every Hardened Runtime protection enabled.
+-->
+<plist version="1.0">
+<dict/>
+</plist>
