@@ -6,6 +6,5 @@ cd "$(dirname "$0")/.."
 
 scripts/build_app.sh --native
 pkill -x Jhotpot 2>/dev/null && sleep 0.5 || true
-pkill -x ClipFlow 2>/dev/null && sleep 0.5 || true
 open build/Jhotpot.app
 echo "Jhotpot is running. Look for its icon in the menu bar."

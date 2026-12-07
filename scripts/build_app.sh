@@ -8,14 +8,11 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
-# The app is called Jhotpot; the Swift package product is still "ClipFlow" internally.
-# The bundle identifier stays dev.clipflow.ClipFlow so history, settings, the Keychain key and
-# privacy permissions carry over from earlier ClipFlow builds.
-PRODUCT="ClipFlow"
+PRODUCT="Jhotpot"
 APP_NAME="Jhotpot"
-BUNDLE_ID="dev.clipflow.ClipFlow"
+BUNDLE_ID="dev.jhotpot.Jhotpot"
 MIN_MACOS="15.0"
-SIGN_IDENTITY_NAME="ClipFlow Local Signing"
+SIGN_IDENTITY_NAME="Jhotpot Local Signing"
 APP="build/$APP_NAME.app"
 
 NATIVE_ONLY=0
@@ -65,7 +62,7 @@ done
 
 # --- 2. Assemble the bundle by hand -------------------------------------------
 step "Assembling $APP"
-rm -rf "$APP" build/ClipFlow.app
+rm -rf "$APP"
 mkdir -p "$APP/Contents/MacOS" "$APP/Contents/Resources"
 
 if [[ ${#BINARIES[@]} -gt 1 ]]; then
@@ -104,7 +101,7 @@ fi
 
 codesign --force --options runtime --timestamp=none \
     --identifier "$BUNDLE_ID" \
-    --entitlements Resources/ClipFlow.entitlements \
+    --entitlements Resources/Jhotpot.entitlements \
     --sign "$IDENTITY" \
     "$APP"
 codesign --verify --strict --verbose=1 "$APP"

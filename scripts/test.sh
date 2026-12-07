@@ -1,8 +1,8 @@
 #!/bin/bash
-# Runs the ClipFlowCore unit tests (Swift Testing) with only the Command Line Tools.
+# Runs the JhotpotCore unit tests (Swift Testing) with only the Command Line Tools.
 #
 #   scripts/test.sh                       all tests (Keychain test skipped)
-#   CLIPFLOW_KEYCHAIN_TESTS=1 scripts/test.sh   also exercise the real Keychain
+#   JHOTPOT_KEYCHAIN_TESTS=1 scripts/test.sh   also exercise the real Keychain
 #
 # Why a wrapper: with the Command Line Tools, SwiftPM's incremental build sometimes forgets to load
 # the Swift Testing macro plugin after a source file changes ("plugin for module 'TestingMacros' not

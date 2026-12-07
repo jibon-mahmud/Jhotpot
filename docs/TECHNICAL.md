@@ -2,9 +2,6 @@
 
 The user-facing overview is in the [README](../README.md). This page covers building, the security model and internals.
 
-> Formerly **ClipFlow**. The project folder, Swift package and bundle identifier (`dev.clipflow.ClipFlow`) keep the
-> old name on purpose, so existing history, snippets, settings, the Keychain key and privacy permissions carry over.
-
 A fast, private clipboard history for macOS that lives in your menu bar, similar in spirit to Windows' Win+V panel.
 Press **Option+V** (⌥V), pick something you copied earlier, and it is pasted straight into the field you were typing in.
 
@@ -57,10 +54,10 @@ scripts/install.sh --rebuild    # universal build, copy to /Applications, launch
 | `scripts/build_app.sh` | Universal release build (arm64 + x86_64, falls back to this Mac's architecture) → `build/Jhotpot.app`. `--native` builds only this Mac's architecture, faster. |
 | `scripts/install.sh` | Copies the app to `/Applications` and launches it (`--rebuild` builds first). |
 | `scripts/run.sh` | Development loop: native build, stop the running copy, launch the new one. |
-| `scripts/test.sh` | Core unit tests (Swift Testing). `CLIPFLOW_KEYCHAIN_TESTS=1` also exercises the real Keychain. |
+| `scripts/test.sh` | Core unit tests (Swift Testing). `JHOTPOT_KEYCHAIN_TESTS=1` also exercises the real Keychain. |
 | `scripts/smoke_test.sh` | UI smoke test: renders the panel and every Settings tab with sample data to `build/smoke/`, and checks the performance targets. |
 | `scripts/audit.sh` | Security/privacy audit of the sources and the built app (no network code, no content logging, Hardened Runtime, no entitlements). |
-| `scripts/setup_signing.sh` | Creates the "ClipFlow Local Signing" certificate in your login keychain (asks for your password once). |
+| `scripts/setup_signing.sh` | Creates the "Jhotpot Local Signing" certificate in your login keychain (asks for your password once). |
 | `scripts/make_icon.sh` | Regenerates `Resources/AppIcon.icns` from a script-drawn `.iconset`. |
 | `scripts/extract_strings.py` | Regenerates `Resources/en.lproj/Localizable.strings` (`genstrings` needs Xcode). |
 
@@ -92,12 +89,15 @@ about 50 ms later posts one ⌘V keystroke. An optional setting restores your pr
 ## Entitlements
 
 **None.** The app is not sandboxed and runs with the Hardened Runtime and an empty entitlements file
-(`Resources/ClipFlow.entitlements`). Accessibility and Input Monitoring are user-granted privacy permissions (TCC),
+(`Resources/Jhotpot.entitlements`). Accessibility and Input Monitoring are user-granted privacy permissions (TCC),
 not entitlements. There is deliberately no network entitlement and no networking code.
 
 ## Security model
 
-- **Storage:** `~/Library/Application Support/ClipFlow/` (folder `0700`, files `0600`). Each history item has a small
+- **Upgrading from the earlier name:** on first launch, settings, history and the Keychain key from builds made
+  before the rename are moved over automatically (`Sources/Jhotpot/App/LegacyMigration.swift`). Accessibility has to
+  be allowed again once, because the app identifier changed.
+- **Storage:** `~/Library/Application Support/Jhotpot/` (folder `0700`, files `0600`). Each history item has a small
   unencrypted `.meta` file (type, timestamps, source app name, pinned flag, size) and an encrypted `.payload` (text,
   rich text, URL, file paths, content hash). Images are separate encrypted `.blob` files, decrypted only when shown.
   Snippets are one encrypted `snippets.sealed` file.
@@ -318,9 +318,9 @@ query for the focused field runs after the panel is already on screen.
 ## Project layout
 
 ```
-Sources/ClipFlowCore/   capture rules, models, hashing, encryption + store, Keychain key, search, retention,
+Sources/JhotpotCore/   capture rules, models, hashing, encryption + store, Keychain key, search, retention,
                         snippets, expansion engine, sensitive-data detection (no UI; unit tested)
-Sources/ClipFlow/
+Sources/Jhotpot/
   App/                  entry point, AppDelegate, menu bar item, hotkeys, history controller, system events
   Panel/                NSPanel, controller, view model, list, preview
   Paste/                paste service (CGEvent), pasteboard writer, frontmost app, caret locator
@@ -329,7 +329,7 @@ Sources/ClipFlow/
   Onboarding/           first-run window and permission status
   Support/              toasts, caches, contrast, highlighting, debug snapshot/benchmark
 Resources/              Info.plist, entitlements, Localizable.strings, app icon
-Tests/ClipFlowCoreTests/
+Tests/JhotpotCoreTests/
 scripts/
 docs/QA_CHECKLIST.md    manual QA checklist
 ```
@@ -342,7 +342,7 @@ docs/QA_CHECKLIST.md    manual QA checklist
   signature of the app (for example an ad-hoc build from before `scripts/setup_signing.sh`). Reset it and grant again:
 
   ```bash
-  tccutil reset Accessibility dev.clipflow.ClipFlow
+  tccutil reset Accessibility dev.jhotpot.Jhotpot
   ```
 
   Then choose "Auto-paste: Off…" in the menu and click "Allow Accessibility…". With the stable local signing identity

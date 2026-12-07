@@ -14,8 +14,8 @@ rm -rf "$OUT" && mkdir -p "$OUT"
 FAIL=0
 
 echo "==> Rendering panel and Settings (debug build)"
-swift build --product ClipFlow >/dev/null
-"$(swift build --show-bin-path)/ClipFlow" --snapshot "$OUT" >/dev/null
+swift build --product Jhotpot >/dev/null
+"$(swift build --show-bin-path)/Jhotpot" --snapshot "$OUT" >/dev/null
 EXPECTED=(panel-light panel-dark panel-search panel-empty panel-link panel-snippets panel-select panel-select-confirm panel-pinned bubble panel-narrow panel-compact
           settings-snippets settings-general settings-minimized settings-shortcuts settings-history settings-privacy settings-features settings-about)
 for name in "${EXPECTED[@]}"; do
@@ -30,8 +30,8 @@ for name in "${EXPECTED[@]}"; do
 done
 
 echo "==> Performance (optimized build, synthetic data)"
-swift build -c release --scratch-path .build/bench -Xswiftc -DCLIPFLOW_BENCHMARK --product ClipFlow >/dev/null 2>&1
-RESULT="$(BENCH_COUNTS=200,1000 .build/bench/release/ClipFlow --benchmark)"
+swift build -c release --scratch-path .build/bench -Xswiftc -DJHOTPOT_BENCHMARK --product Jhotpot >/dev/null 2>&1
+RESULT="$(BENCH_COUNTS=200,1000 .build/bench/release/Jhotpot --benchmark)"
 echo "$RESULT"
 # Columns: items load index first reopen key store mem
 while read -r items _ _ _ reopen key _ mem; do

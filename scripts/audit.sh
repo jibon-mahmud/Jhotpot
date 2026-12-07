@@ -21,7 +21,7 @@ fail() { printf '  \033[31mFAIL\033[0m %s\n' "$1"; FAIL=1; }
 echo "Source checks"
 
 NET="$(grep -rnE 'URLSession|NWConnection|NWListener|NWPathMonitor|import Network|CFSocket|CFStream|WKWebView|URLRequest|SCNetworkReachability|URL\(string: *"https?:' Sources \
-     | grep -vE '^Sources/ClipFlow/Settings/AboutSettingsView\.swift:[0-9]+: *Link\(destination: URL\(string: "https://(jibonmahmud\.com|wa\.me/8801760410113)"\)' || true)"
+     | grep -vE '^Sources/Jhotpot/Settings/AboutSettingsView\.swift:[0-9]+: *Link\(destination: URL\(string: "https://(jibonmahmud\.com|wa\.me/8801760410113)"\)' || true)"
 [[ -z "$NET" ]] && pass "no networking APIs" || { fail "networking APIs found:"; echo "$NET"; }
 
 PRINTS="$(grep -rnE '\bprint\(|NSLog\(' Sources | grep -v '/Debug' || true)"
@@ -35,7 +35,7 @@ LEAKS="$(grep -rnE 'log\.(info|debug|error|warning|notice|fault)\(' Sources \
 MACROS="$(grep -rnE '@State[[:space:]]|#Preview' Sources | grep -vE '^[^:]+:[0-9]+:[[:space:]]*//' || true)"
 [[ -z "$MACROS" ]] && pass "no Xcode-only macros" || { fail "@State/#Preview found:"; echo "$MACROS"; }
 
-if /usr/libexec/PlistBuddy -c "Print" Resources/ClipFlow.entitlements 2>/dev/null | grep -q '='; then
+if /usr/libexec/PlistBuddy -c "Print" Resources/Jhotpot.entitlements 2>/dev/null | grep -q '='; then
     fail "entitlements file grants something"
 else
     pass "entitlements file is empty"

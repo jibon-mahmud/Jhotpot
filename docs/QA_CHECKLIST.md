@@ -9,7 +9,7 @@ Run before a release, on the installed app (`scripts/install.sh --rebuild`). Aut
 
 ## 1. Install and first run
 
-- [ ] Fresh state: `defaults delete dev.clipflow.ClipFlow`, `tccutil reset Accessibility dev.clipflow.ClipFlow`, launch.
+- [ ] Fresh state: `defaults delete dev.jhotpot.Jhotpot`, `tccutil reset Accessibility dev.jhotpot.Jhotpot`, launch.
 - [ ] The welcome window appears, explains ⌥V and Accessibility, and is fully usable with the keyboard (Tab, Space, Return).
 - [ ] "Allow Accessibility…" opens the right System Settings pane; after switching Jhotpot on, the window shows the green check within ~1 s.
 - [ ] "Open Jhotpot when I log in" toggles; after logging out and in, Jhotpot is running.
@@ -124,7 +124,7 @@ Run before a release, on the installed app (`scripts/install.sh --rebuild`). Aut
 
 ## 8. Data at rest
 
-- [ ] `ls -la ~/Library/Application\ Support/ClipFlow` → folders `drwx------`, files `-rw-------`.
-- [ ] `grep -r "some copied text" ~/Library/Application\ Support/ClipFlow` finds nothing.
+- [ ] `ls -la ~/Library/Application\ Support/Jhotpot` → folders `drwx------`, files `-rw-------`.
+- [ ] `grep -r "some copied text" ~/Library/Application\ Support/Jhotpot` finds nothing.
 - [ ] Keychain Access shows "Jhotpot history encryption key" (login keychain, not iCloud).
-- [ ] `log stream --predicate 'subsystem == "dev.clipflow.ClipFlow"'` while copying and searching shows only event names and counts.
+- [ ] `log stream --predicate 'subsystem == "dev.jhotpot.Jhotpot"'` while copying and searching shows only event names and counts.

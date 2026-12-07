@@ -1,6 +1,6 @@
 #!/bin/bash
 # One-time setup: creates a free, local, self-signed code-signing certificate named
-# "ClipFlow Local Signing" in your login keychain. build_app.sh uses it automatically.
+# "Jhotpot Local Signing" in your login keychain. build_app.sh uses it automatically.
 #
 # Why: ad-hoc signatures change on every rebuild, so macOS treats each build as a new app and
 # asks for Accessibility again. A stable certificate keeps the identity the same.
@@ -9,7 +9,7 @@
 # macOS will ask for your login password once, to trust the certificate.
 set -euo pipefail
 
-NAME="ClipFlow Local Signing"
+NAME="Jhotpot Local Signing"
 KEYCHAIN="$HOME/Library/Keychains/login.keychain-db"
 
 if security find-identity -v -p codesigning | grep -q "\"$NAME\""; then

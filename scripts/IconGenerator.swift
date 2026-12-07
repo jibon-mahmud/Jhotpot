@@ -1,4 +1,4 @@
-// Draws the ClipFlow app icon into an .iconset folder (no asset catalog needed).
+// Draws the Jhotpot app icon into an .iconset folder (no asset catalog needed).
 // Usage: swiftc -O scripts/IconGenerator.swift -o <tmp>/icongen && <tmp>/icongen <out>.iconset
 import AppKit
 
