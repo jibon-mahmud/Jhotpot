@@ -2,7 +2,7 @@
 
 A fast, private clipboard history for Mac. Press **⌥V**, click an item, and it's pasted.
 
-[**⬇ Download**](https://github.com/jibon-mahmud/jhotpot/releases/latest) · macOS 15+ · Free
+[**⬇ Download**](https://github.com/jibon-mahmud/Jhotpot/releases/latest) · macOS 15+ · Free
 
 ![Jhotpot](docs/screenshots/panel.png)
 
